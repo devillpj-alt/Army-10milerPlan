@@ -1,13 +1,13 @@
 {
   "name": "Army 10 Miler Training",
   "short_name": "A10M",
-  "start_url": "/army-10-miler/",
-  "scope": "/army-10-miler/",
+  "start_url": "/Army-10milerPlan/",
+  "scope": "/Army-10milerPlan/",
   "display": "standalone",
   "background_color": "#0a0f1a",
   "theme_color": "#0a0f1a",
   "icons": [
-    { "src": "/army-10-miler/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/army-10-miler/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/Army-10milerPlan/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/Army-10milerPlan/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
