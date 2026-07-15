@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Army 10 Miler">
+<meta name="theme-color" content="#0a0f1a">
+<title>Army 10 Miler Training</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0f1a;
+  --bg2: #111827;
+  --bg3: #1a2236;
+  --bg4: #243048;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #f0f4ff;
+  --text2: #8896b0;
+  --text3: #4a5568;
+  --accent: #3b82f6;
+  --accent2: #1d4ed8;
+  --green: #10b981;
+  --red: #ef4444;
+  --amber: #f59e0b;
+  --purple: #8b5cf6;
+  --race: #f97316;
+  --mono: 'DM Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--sans); }
+.shell { display: flex; flex-direction: column; height: 100%; max-width: 430px; margin: 0 auto; }
+.header { padding: calc(var(--safe-top) + 12px) 18px 12px; background: var(--bg); border-bottom: 0.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.header-title { font-size: 16px; font-weight: 600; letter-spacing: -0.3px; }
+.header-sub { font-size: 11px; color: var(--text2); font-family: var(--mono); margin-top: 2px; }
+.race-chip { background: var(--race); color: #fff; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 20px; font-family: var(--mono); letter-spacing: 0.05em; text-align: center; line-height: 1.5; white-space: pre; }
+.scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 16px calc(var(--safe-bottom) + 80px); }
+.scroll::-webkit-scrollbar { display: none; }
+.nav { flex-shrink: 0; display: flex; background: var(--bg2); border-top: 0.5px solid var(--border); padding-bottom: var(--safe-bottom); }
+.nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px 8px; border: none; background: transparent; color: var(--text3); font-family: var(--sans); font-size: 10px; font-weight: 500; cursor: pointer; -webkit-appearance: none; }
+.nav-btn.active { color: var(--accent); }
+.nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+.card-sm { background: var(--bg3); border: 0.5px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+.section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); font-family: var(--mono); margin: 18px 0 9px; }
+.section-label:first-child { margin-top: 0; }
+.phase-banner { border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+.phase-maine { background: rgba(16,185,129,0.1); border: 0.5px solid rgba(16,185,129,0.3); }
+.phase-race { background: rgba(249,115,22,0.1); border: 0.5px solid rgba(249,115,22,0.3); }
+.phase-name { font-size: 13px; font-weight: 600; }
+.phase-maine .phase-name { color: var(--green); }
+.phase-race .phase-name { color: var(--race); }
+.phase-sub { font-size: 11px; color: var(--text2); font-family: var(--mono); margin-top: 2px; }
+.phase-wk { font-size: 22px; font-weight: 300; font-family: var(--mono); }
+.phase-maine .phase-wk { color: var(--green); }
+.phase-race .phase-wk { color: var(--race); }
+.countdown { text-align: center; padding: 14px; background: var(--bg3); border-radius: 12px; border: 0.5px solid rgba(249,115,22,0.2); margin-bottom: 14px; }
+.countdown-num { font-size: 42px; font-weight: 300; color: var(--race); font-family: var(--mono); line-height: 1; }
+.countdown-label { font-size: 11px; color: var(--text2); font-family: var(--mono); margin-top: 4px; letter-spacing: 0.08em; text-transform: uppercase; }
+.today-day { font-size: 11px; color: var(--text3); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.today-title { font-size: 20px; font-weight: 500; letter-spacing: -0.4px; margin-bottom: 3px; }
+.today-sub { font-size: 13px; color: var(--text2); margin-bottom: 14px; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.stat-card { background: var(--bg3); border: 0.5px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.stat-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--mono); margin-bottom: 6px; }
+.stat-val { font-size: 26px; font-weight: 300; line-height: 1; }
+.stat-unit { font-size: 12px; color: var(--text2); margin-left: 2px; }
+.tip { background: var(--bg3); border-left: 2px solid var(--accent); border-radius: 0 10px 10px 0; padding: 10px 12px; font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 12px; }
+.week-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 14px; }
+.week-btn { padding: 6px 9px; font-size: 11px; font-family: var(--mono); font-weight: 500; border: 0.5px solid var(--border2); border-radius: 8px; background: var(--bg3); color: var(--text2); cursor: pointer; -webkit-appearance: none; transition: all 0.15s; }
+.week-btn.active-maine { background: rgba(16,185,129,0.15); color: var(--green); border-color: var(--green); }
+.week-btn.active-race { background: rgba(249,115,22,0.15); color: var(--race); border-color: var(--race); }
+.week-btn.done { border-color: var(--green); color: var(--green); }
+.ctabs { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-bottom: 14px; }
+.ctab { padding: 8px 4px; font-size: 12px; font-family: var(--mono); font-weight: 500; border: 0.5px solid var(--border2); border-radius: 8px; background: var(--bg3); color: var(--text2); cursor: pointer; text-align: center; -webkit-appearance: none; transition: all 0.15s; }
+.ctab.active { background: var(--bg4); color: var(--text); border-color: var(--border2); }
+.ctab.done { border-color: var(--green); color: var(--green); }
+.ctab.na { opacity: 0.3; pointer-events: none; }
+.rounds-bar { display: flex; align-items: center; justify-content: space-between; background: var(--bg3); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+.rounds-label { font-size: 12px; color: var(--text2); }
+.rounds-val { font-size: 14px; font-weight: 600; font-family: var(--mono); }
+.ex-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
+.ex-row:last-child { border-bottom: none; }
+.ex-info { flex: 1; min-width: 0; }
+.ex-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ex-name.chest { color: var(--purple); }
+.ex-detail { font-size: 11px; color: var(--text3); font-family: var(--mono); margin-top: 2px; }
+.ex-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+.ex-default { font-size: 10px; color: var(--text3); font-family: var(--mono); }
+.ex-suggest { font-size: 9px; color: var(--accent); font-family: var(--mono); }
+.weight-input { width: 80px; padding: 6px 8px; font-size: 12px; font-family: var(--mono); background: var(--bg3); border: 0.5px solid var(--border2); border-radius: 7px; color: var(--text); text-align: center; -webkit-appearance: none; }
+.weight-input:focus { outline: none; border-color: var(--accent); }
+.weight-input::placeholder { color: var(--text3); }
+.btn-primary { width: 100%; padding: 13px; font-size: 14px; font-weight: 600; font-family: var(--sans); background: var(--accent2); color: #fff; border: none; border-radius: 12px; cursor: pointer; margin-top: 12px; -webkit-appearance: none; }
+.done-badge { display: flex; align-items: center; gap: 6px; background: rgba(16,185,129,0.1); border: 0.5px solid rgba(16,185,129,0.3); border-radius: 8px; padding: 8px 12px; font-size: 12px; color: var(--green); font-weight: 500; margin-top: 12px; }
+.run-session { padding: 12px 0; border-bottom: 0.5px solid var(--border); }
+.run-session:last-child { border-bottom: none; }
+.run-day-label { font-size: 10px; font-family: var(--mono); color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+.run-type-badge { display: inline-block; font-size: 9px; font-family: var(--mono); font-weight: 600; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.badge-easy { background: rgba(16,185,129,0.15); color: var(--green); }
+.badge-structured { background: rgba(249,115,22,0.15); color: var(--race); }
+.badge-long { background: rgba(59,130,246,0.15); color: var(--accent); }
+.run-workout { font-size: 13px; color: var(--text2); line-height: 1.5; margin-bottom: 6px; }
+.run-target { font-size: 11px; color: var(--race); font-family: var(--mono); margin-bottom: 6px; }
+.run-inputs { display: flex; gap: 7px; align-items: center; }
+.run-field { flex: 1; padding: 7px 8px; font-size: 12px; font-family: var(--mono); background: var(--bg3); border: 0.5px solid var(--border2); border-radius: 8px; color: var(--text); -webkit-appearance: none; }
+.run-field:focus { outline: none; border-color: var(--accent); }
+.run-field::placeholder { color: var(--text3); }
+.run-save-btn { padding: 7px 12px; font-size: 12px; font-family: var(--mono); font-weight: 500; background: var(--bg4); border: 0.5px solid var(--border2); border-radius: 8px; color: var(--text2); cursor: pointer; white-space: nowrap; -webkit-appearance: none; }
+.run-logged { font-size: 11px; color: var(--green); font-family: var(--mono); margin-top: 6px; }
+.wlog-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.wlog-input { flex: 1; padding: 11px 14px; font-size: 16px; font-family: var(--mono); background: var(--bg3); border: 0.5px solid var(--border2); border-radius: 10px; color: var(--text); -webkit-appearance: none; }
+.wlog-input:focus { outline: none; border-color: var(--accent); }
+.wlog-input::placeholder { color: var(--text3); }
+.wlog-btn { padding: 11px 16px; font-size: 13px; font-weight: 600; font-family: var(--sans); background: var(--accent2); color: #fff; border: none; border-radius: 10px; cursor: pointer; white-space: nowrap; -webkit-appearance: none; }
+.wh-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
+.wh-item:last-child { border-bottom: none; }
+.wh-date { font-size: 12px; color: var(--text2); font-family: var(--mono); }
+.wh-right { display: flex; align-items: center; gap: 8px; }
+.wh-val { font-size: 15px; font-weight: 500; font-family: var(--mono); }
+.wh-delta { font-size: 11px; font-family: var(--mono); font-weight: 500; }
+.delta-down { color: var(--green); }
+.delta-up { color: var(--red); }
+.pace-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); font-size: 12px; }
+.pace-row:last-child { border-bottom: none; }
+.pace-type { color: var(--text2); }
+.pace-val { color: var(--text); font-family: var(--mono); font-weight: 500; }
+.wprog-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.wprog-label { font-size: 10px; color: var(--text2); font-family: var(--mono); width: 56px; flex-shrink: 0; }
+.wprog-bar { flex: 1; height: 4px; background: var(--bg4); border-radius: 2px; overflow: hidden; }
+.wprog-fill { height: 100%; border-radius: 2px; transition: width 0.4s; }
+.backup-btns { display: flex; gap: 8px; margin-bottom: 10px; }
+.backup-btn { flex: 1; padding: 10px; font-size: 12px; font-family: var(--mono); font-weight: 500; background: var(--bg3); border: 0.5px solid var(--border2); border-radius: 8px; color: var(--accent); cursor: pointer; -webkit-appearance: none; }
+.backup-btn.danger { color: var(--red); }
+.backup-textarea { width: 100%; height: 90px; padding: 10px; font-size: 11px; font-family: var(--mono); background: var(--bg3); border: 0.5px solid var(--border2); border-radius: 8px; color: var(--text2); resize: none; -webkit-appearance: none; }
+.backup-textarea:focus { outline: none; border-color: var(--accent); }
+.backup-msg { font-size: 12px; color: var(--green); min-height: 18px; margin-top: 6px; font-family: var(--mono); }
+.empty { text-align: center; padding: 28px 16px; font-size: 13px; color: var(--text3); line-height: 1.6; }
+.page { display: none; }
+.page.active { display: block; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="header">
+    <div>
+      <div class="header-title">Army 10 Miler</div>
+      <div class="header-sub">Oct 11 · Goal 1:25–1:27</div>
+    </div>
+    <div class="race-chip" id="race-chip">-- DAYS&#10;TO GO</div>
+  </div>
+  <div class="scroll">
+    <div id="page-today" class="page active">
+      <div id="phase-banner"></div>
+      <div class="countdown">
+        <div class="countdown-num" id="countdown-num">--</div>
+        <div class="countdown-label">days to race day · Oct 11, 2026</div>
+      </div>
+      <div class="card">
+        <div class="today-day" id="t-day"></div>
+        <div class="today-title" id="t-title">Loading...</div>
+        <div class="today-sub" id="t-sub"></div>
+        <div id="t-content"></div>
+      </div>
+      <div class="section-label">This week</div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">Runs done</div><div class="stat-val" id="ov-runs">0<span class="stat-unit">/4</span></div></div>
+        <div class="stat-card"><div class="stat-label">Circuits done</div><div class="stat-val" id="ov-circuits">0<span class="stat-unit">/3</span></div></div>
+      </div>
+      <div class="section-label">Today's tip</div>
+      <div class="tip" id="today-tip"></div>
+    </div>
+
+    <div id="page-circuits" class="page">
+      <div class="section-label">Week</div>
+      <div class="week-row" id="circuit-week-btns"></div>
+      <div class="section-label">Circuit</div>
+      <div class="ctabs">
+        <button class="ctab active" onclick="selectCircuit(0)">C 1</button>
+        <button class="ctab" onclick="selectCircuit(1)">C 2</button>
+        <button class="ctab" id="ctab2" onclick="selectCircuit(2)">C 3</button>
+        <button class="ctab" id="ctab3" onclick="selectCircuit(3)">C 4</button>
+      </div>
+      <div class="rounds-bar">
+        <span class="rounds-label">Rounds this week</span>
+        <span class="rounds-val">5 rounds</span>
+      </div>
+      <div class="card" style="padding:16px 16px 12px">
+        <div id="ex-list"></div>
+        <div id="done-area"></div>
+      </div>
+    </div>
+
+    <div id="page-runs" class="page">
+      <div class="card-sm" style="margin-bottom:14px">
+        <div class="section-label" style="margin:0 0 8px">Pace targets · Goal 8:30/mi</div>
+        <div class="pace-row"><span class="pace-type">Easy / Zone 2</span><span class="pace-val">9:00–9:30 /mi</span></div>
+        <div class="pace-row"><span class="pace-type">Tempo</span><span class="pace-val">8:15–8:30 /mi</span></div>
+        <div class="pace-row"><span class="pace-type">Race pace</span><span class="pace-val">8:27–8:32 /mi</span></div>
+        <div class="pace-row"><span class="pace-type">Intervals</span><span class="pace-val">7:45–8:10 /mi</span></div>
+        <div class="pace-row"><span class="pace-type">Long run</span><span class="pace-val">Easy always</span></div>
+      </div>
+      <div class="section-label">Week</div>
+      <div class="week-row" id="run-week-btns"></div>
+      <div class="card-sm" id="run-week-info" style="margin-bottom:14px;"></div>
+      <div id="run-list"></div>
+    </div>
+
+    <div id="page-progress" class="page">
+      <div class="section-label">Body weight · Goal 189 lbs</div>
+      <div class="wlog-row">
+        <input class="wlog-input" type="number" id="weight-input" placeholder="lbs" step="0.1" inputmode="decimal">
+        <button class="wlog-btn" onclick="logWeight()">Log</button>
+      </div>
+      <div class="card" style="padding:8px 16px;margin-bottom:12px;"><div id="weight-history"></div></div>
+      <div class="section-label">Weekly progress</div>
+      <div id="week-progress"></div>
+      <div class="section-label">Backup &amp; Restore</div>
+      <div class="card">
+        <div class="backup-btns">
+          <button class="backup-btn" onclick="exportData()">📋 Export</button>
+          <button class="backup-btn" onclick="importData()">📥 Import</button>
+          <button class="backup-btn danger" onclick="clearData()">🗑 Clear</button>
+        </div>
+        <textarea class="backup-textarea" id="backup-text" placeholder="Export your data or paste saved data here to import..."></textarea>
+        <div class="backup-msg" id="backup-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showPage('today',this)">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Today
+    </button>
+    <button class="nav-btn" onclick="showPage('circuits',this)">
+      <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+      Circuits
+    </button>
+    <button class="nav-btn" onclick="showPage('runs',this)">
+      <svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="1"/><path d="M7 21l3-6m0 0l2-4 3 3 2-5m-5 6l-2 5"/><path d="M17.5 15l-1-4 2.5-3-4-1.5"/></svg>
+      Runs
+    </button>
+    <button class="nav-btn" onclick="showPage('progress',this)">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Progress
+    </button>
+  </nav>
+</div>
+
+<script>
+const RACE_DATE = new Date('2026-10-11T07:00:00');
+const MAINE_START = new Date('2026-07-13');
+const RACE_TRAIN_START = new Date('2026-07-28');
+
+const CHEST_EX = [
+  {name:'Dumbbell squeeze press', reps:'15', rest:'0 sec', def:'18–20 lbs', chest:true},
+  {name:'Dumbbell pullover',      reps:'15', rest:'0 sec', def:'18–20 lbs', chest:true},
+  {name:'Close-grip floor press', reps:'15', rest:'0 sec', def:'18 lbs each', chest:true},
+  {name:'Dumbbell chest fly',     reps:'15', rest:'0 sec', def:'15 lbs each', chest:true},
+];
+
+const CIRCUITS = [
+  {name:'Circuit 1', exercises:[
+    {name:'Dumbbell squat',reps:'15',rest:'0 sec',def:'20 lbs'},
+    {name:'Overhead press',reps:'15',rest:'0 sec',def:'15 lbs each'},
+    {name:'Push-up renegade row',reps:'9 each side',rest:'0 sec',def:'13 lbs each'},
+    {name:'Dumbbell swing',reps:'28',rest:'0 sec',def:'25 lbs'},
+    {name:'Hammer curl',reps:'15',rest:'0 sec',def:'15 lbs each'},
+    {name:'Triceps extension',reps:'15',rest:'2 min',def:'18 lbs'},
+  ]},
+  {name:'Circuit 2', exercises:[
+    {name:'Dumbbell lunge',reps:'15',rest:'0 sec',def:'20 lbs each'},
+    {name:'Upright row',reps:'15',rest:'0 sec',def:'13 lbs each'},
+    {name:'Floor press',reps:'15',rest:'0 sec',def:'18 lbs each'},
+    {name:'Bent-over row',reps:'15',rest:'0 sec',def:'18 lbs each'},
+    {name:'Dumbbell swing',reps:'28',rest:'0 sec',def:'25 lbs'},
+    {name:'Plank',reps:'33 sec',rest:'2 min',def:'Bodyweight'},
+  ]},
+  {name:'Circuit 3', exercises:[
+    {name:'Goblet squat',reps:'15',rest:'0 sec',def:'23 lbs'},
+    {name:'Lateral raise',reps:'15',rest:'0 sec',def:'10 lbs each'},
+    {name:'Push-up',reps:'15',rest:'0 sec',def:'Bodyweight'},
+    {name:'Single-arm row',reps:'11 each side',rest:'0 sec',def:'20 lbs'},
+    {name:'Dumbbell swing',reps:'28',rest:'0 sec',def:'25 lbs'},
+    {name:'Side bend',reps:'13 each side',rest:'2 min',def:'15 lbs'},
+  ]},
+  {name:'Circuit 4', exercises:[
+    {name:'Reverse lunge',reps:'11 each side',rest:'0 sec',def:'20 lbs each'},
+    {name:'Dumbbell halo',reps:'11 each side',rest:'0 sec',def:'10 lbs'},
+    {name:'Diamond push-up',reps:'11',rest:'0 sec',def:'Bodyweight'},
+    {name:'Reverse-grip bent-over row',reps:'15',rest:'0 sec',def:'10 lbs each'},
+    {name:'Dumbbell swing',reps:'28',rest:'0 sec',def:'25 lbs'},
+    {name:'Side plank',reps:'33 sec each',rest:'2 min',def:'Bodyweight'},
+  ]},
+];
+
+const WEIGHT_PROG = {
+  'Dumbbell squat':['20','22','23','25','25'],
+  'Overhead press':['15','17','18','20','20'],
+  'Push-up renegade row':['13','15','15','15','15'],
+  'Hammer curl':['15','17','18','20','20'],
+  'Triceps extension':['18','20','20','20','20'],
+  'Dumbbell lunge':['20','22','23','25','25'],
+  'Upright row':['13','15','15','15','15'],
+  'Floor press':['18','20','22','22','22'],
+  'Bent-over row':['18','20','22','22','22'],
+  'Goblet squat':['23','25','25','25','25'],
+  'Lateral raise':['10','12','12','12','12'],
+  'Single-arm row':['20','22','23','25','25'],
+  'Reverse lunge':['20','22','23','25','25'],
+  'Dumbbell halo':['10','12','12','12','12'],
+  'Reverse-grip bent-over row':['10','12','15','15','15'],
+  'Dumbbell swing':['25','25','27','27','27'],
+  'Dumbbell squeeze press':['18','20','20','22','22'],
+  'Dumbbell pullover':['18','20','20','22','22'],
+  'Close-grip floor press':['18','20','20','22','22'],
+  'Dumbbell chest fly':['15','17','18','18','18'],
+};
+
+const ALL_WEEKS = [
+  {label:'Maine 1',phase:'maine',desc:'Restart base — easy miles, cooler air',runs:[
+    {day:'MON',type:'easy',desc:'Easy 3–5 mi · flat route · run before circuit',key:'m0_mon'},
+    {day:'TUE',type:'easy',desc:'Easy 3–4 mi · Zone 2',key:'m0_tue'},
+    {day:'THU',type:'structured',desc:'6 × 400m @ hard effort, 90 sec rest',key:'m0_thu',target:'~7:45–8:10/mi'},
+    {day:'SAT',type:'long',desc:'Long run — 5 mi easy',key:'m0_sat'},
+  ]},
+  {label:'Maine 2',phase:'maine',desc:'Build confidence — 4×1mi repeats',runs:[
+    {day:'MON',type:'easy',desc:'Easy 3–5 mi · flat route · run before circuit',key:'m1_mon'},
+    {day:'TUE',type:'easy',desc:'Easy 4 mi · Zone 2',key:'m1_tue'},
+    {day:'THU',type:'structured',desc:'4 × 1 mi @ 10K effort, 2 min rest',key:'m1_thu',target:'~8:00–8:20/mi'},
+    {day:'SAT',type:'long',desc:'Long run — 6 mi easy',key:'m1_sat'},
+  ]},
+  {label:'Race 1',phase:'race',desc:'Base building — easy volume',runs:[
+    {day:'MON',type:'easy',desc:'Easy 4 mi · run before circuit',key:'r0_mon'},
+    {day:'TUE',type:'easy',desc:'Easy 4 mi · Zone 2',key:'r0_tue'},
+    {day:'THU',type:'structured',desc:'6 × 400m @ interval pace, 90 sec rest',key:'r0_thu',target:'7:45–8:00/mi'},
+    {day:'SAT',type:'long',desc:'Long run — 8 mi easy',key:'r0_sat'},
+  ]},
+  {label:'Race 2',phase:'race',desc:'Build aerobic base',runs:[
+    {day:'MON',type:'easy',desc:'Easy 4 mi · run before circuit',key:'r1_mon'},
+    {day:'TUE',type:'easy',desc:'Easy 4 mi · Zone 2',key:'r1_tue'},
+    {day:'THU',type:'structured',desc:'5 × 800m @ interval pace, 2 min rest',key:'r1_thu',target:'7:50–8:05/mi'},
+    {day:'SAT',type:'long',desc:'Long run — 9 mi easy',key:'r1_sat'},
+  ]},
+  {label:'Race 3',phase:'race',desc:'Introduce tempo',runs:[
+    {day:'MON',type:'easy',desc:'Easy 4 mi · run before circuit',key:'r2_mon'},
+    {day:'TUE',type:'easy',desc:'Easy 4 mi · Zone 2',key:'r2_tue'},
+    {day:'THU',type:'structured',desc:'Tempo — 3 mi sustained @ tempo pace',key:'r2_thu',target:'8:15–8:30/mi'},
+    {day:'SAT',type:'long',desc:'Long run — 9 mi easy',key:'r2_sat'},
+  ]},
+  {label:'Race 4',phase:'race',desc:'Build tempo distance',runs:[
+    {day:'MON',type:'easy',desc:'Easy 4–5 mi · run before circuit',key:'r3_mon'},
+    {day:'TUE',type:'easy',desc:'Easy 4 mi · Zone 2',key:'r3_tue'},
+    {day:'THU',type:'structured',desc:'Tempo — 4 mi sustained @ tempo pace',key:'r3_thu',target:'8:15–8:30/mi'},
+    {day:'SAT',type:'long',desc:'Long run — 10 mi easy',key:'r3_sat'},
+  ]},
+  {label:'Race 5',phase:'race',desc:'Mile repeats begin',runs:[
+    {day:'MON',type:'easy',desc:'Easy 4–5 mi · run before circuit',key:'r4_mon'},
+    {day:'TUE',type:'easy',desc:'Easy 4 mi · Zone 2',key:'r4_tue'},
+    {day:'THU',type:'structured',desc:'4 × 1 mi @ race pace, 90 sec rest',key:'r4_thu',target:'8:27–8:32/mi'},
+    {day:'SAT',type:'long',desc:'Long run — 11 mi easy',key:'r4_sat'},
+  ]},
+  {label:'Race 6',phase:'race',desc:'Peak volume week',runs:[
+    {day:'MON',type:'easy',desc:'Easy 5 mi · run before circuit',key:'r5_mon'},
+    {day:'TUE',type:'easy',desc:'Easy 4 mi · Zone 2',key:'r5_tue'},
+    {day:'THU',type:'structured',desc:'5 × 1 mi @ race pace, 90 sec rest',key:'r5_thu',target:'8:27–8:32/mi'},
+    {day:'SAT',type:'long',desc:'Long run — 12 mi easy',key:'r5_sat'},
+  ]},
+  {label:'Race 7',phase:'race',desc:'Race specificity',runs:[
+    {day:'MON',type:'easy',desc:'Easy 4 mi · run before circuit',key:'r6_mon'},
+    {day:'TUE',type:'easy',desc:'Easy 4 mi · Zone 2',key:'r6_tue'},
+    {day:'THU',type:'structured',desc:'3 mi @ race pace — short, fast, done',key:'r6_thu',target:'8:27–8:32/mi'},
+    {day:'SAT',type:'long',desc:'Long run — 11 mi easy',key:'r6_sat'},
+  ]},
+  {label:'Race 8',phase:'race',desc:'Race pace confidence',runs:[
+    {day:'MON',type:'easy',desc:'Easy 4 mi · run before circuit',key:'r7_mon'},
+    {day:'TUE',type:'easy',desc:'Easy 4 mi · Zone 2',key:'r7_tue'},
+    {day:'THU',type:'structured',desc:'5 mi @ race pace — hold it',key:'r7_thu',target:'8:27–8:32/mi'},
+    {day:'SAT',type:'long',desc:'Long run — 10 mi easy',key:'r7_sat'},
+  ]},
+  {label:'Race 9',phase:'race',desc:'Sharpen — taper begins',runs:[
+    {day:'MON',type:'easy',desc:'Easy 4 mi · run before circuit',key:'r8_mon'},
+    {day:'TUE',type:'easy',desc:'Easy 3 mi · Zone 2',key:'r8_tue'},
+    {day:'THU',type:'structured',desc:'2 × 2 mi @ race pace, full rest between',key:'r8_thu',target:'8:27–8:32/mi'},
+    {day:'SAT',type:'long',desc:'Long run — 8 mi easy',key:'r8_sat'},
+  ]},
+  {label:'Race 10',phase:'race',desc:'Taper — stay sharp, stay fresh',runs:[
+    {day:'MON',type:'easy',desc:'Easy 3 mi · shakeout only',key:'r9_mon'},
+    {day:'TUE',type:'easy',desc:'Easy 2–3 mi · very easy',key:'r9_tue'},
+    {day:'THU',type:'structured',desc:'2 mi easy + 4 × 30 sec strides',key:'r9_thu',target:'Feel smooth'},
+    {day:'SAT',type:'long',desc:'Rest or 20 min shakeout only',key:'r9_sat'},
+  ]},
+];
+
+const TIPS = [
+  "Don't go out too fast — the first 2 miles of the 10 miler should feel almost too easy.",
+  "Protein floor: 180-200g daily. Muscle maintenance keeps your pace up late in the race.",
+  "Easy runs should be conversational — if you can't hold a sentence, slow down.",
+  "Heat training this summer makes October racing feel easy by comparison.",
+  "The long run teaches your body to burn fat efficiently — don't skip them.",
+  "Mile repeats at race pace teach your legs what 8:30 feels like — that's the whole point.",
+  "Negative split strategy: run miles 1-5 at 8:35-8:40, miles 6-10 at 8:20-8:25.",
+  "Strength work prevents the late-race breakdown — lunges and single-leg work matter.",
+  "Your sprint background means you have a kick — save something for miles 8-10.",
+  "Taper week: trust the training. Resist the urge to add extra miles.",
+  "Race day nutrition: eat 2-3 hours before, simple carbs, nothing new.",
+  "The dumbbell swing builds the hip power that drives your stride — keep them in.",
+  "Sleep is the most underrated performance variable in your plan.",
+  "You ran 8:09/mi at the end of a 6-week program. 8:30 for 10 miles is very achievable.",
+];
+
+let S = {selectedWeek:0,selectedCircuit:0,selectedRunWeek:0,weights:{},completedCircuits:{},weightLog:[],runLog:{}};
+
+(function(){
+  try {
+    let raw = localStorage.getItem('army10m_v1');
+    if (!raw) {
+      raw = localStorage.getItem('exercise_v2');
+      if (raw) {
+        const old = JSON.parse(raw);
+        S.weightLog = old.weightLog||[];
+        // Import old run logs with key remapping
+        const oldRuns = old.runLog||{};
+        // Map old week keys to new Maine week keys
+        const keyMap = {
+          'run_w4_mon':'m0_mon','run_w4_tue':'m0_tue','run_w4_thu':'m0_thu','run_w4_sat':'m0_sat',
+          'run_w5_mon':'m1_mon','run_w5_tue':'m1_tue','run_w5_thu':'m1_thu','run_w5_sat':'m1_sat',
+        };
+        Object.keys(oldRuns).forEach(k => { if (keyMap[k]) S.runLog[keyMap[k]] = oldRuns[k]; });
+        save();
+      }
+    } else {
+      S = Object.assign(S, JSON.parse(raw));
+    }
+  } catch(e){}
+})();
+
+function save() { try { localStorage.setItem('army10m_v1', JSON.stringify(S)); } catch(e){} }
+
+function getDaysToRace() {
+  return Math.max(0, Math.ceil((RACE_DATE - new Date()) / (1000*60*60*24)));
+}
+
+function getCurrentWkIdx() {
+  const now = new Date();
+  if (now < MAINE_START) return 0;
+  if (now < RACE_TRAIN_START) return Math.min(Math.floor((now-MAINE_START)/(7*24*60*60*1000)),1);
+  return Math.min(Math.floor((now-RACE_TRAIN_START)/(7*24*60*60*1000))+2, ALL_WEEKS.length-1);
+}
+
+function isC3Week(wkIdx) { return wkIdx % 2 === 0; }
+
+function getCircuitExs(cIdx, wkIdx) {
+  const base = CIRCUITS[cIdx].exercises.slice();
+  base.splice(base.length-1, 0, Object.assign({}, CHEST_EX[cIdx]));
+  return base;
+}
+
+function getSuggest(name, wkIdx) {
+  const p = WEIGHT_PROG[name]; if (!p) return null;
+  const i = wkIdx < 2 ? 0 : Math.min(Math.floor((wkIdx-2)/2),4);
+  return p[i];
+}
+
+function showPage(p, btn) {
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (p==='today') renderToday();
+  if (p==='circuits') renderCircuits();
+  if (p==='runs') renderRuns();
+  if (p==='progress') renderProgress();
+  save();
+}
+
+function renderToday() {
+  const days = getDaysToRace();
+  document.getElementById('race-chip').textContent = days+' DAYS\nTO GO';
+  document.getElementById('countdown-num').textContent = days;
+
+  const wkIdx = getCurrentWkIdx();
+  const wk = ALL_WEEKS[wkIdx];
+  const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const day = new Date().getDay();
+
+  const banner = document.getElementById('phase-banner');
+  if (wk.phase==='maine') {
+    banner.innerHTML = `<div class="phase-banner phase-maine"><div><div class="phase-name">Maine Phase</div><div class="phase-sub">${wk.desc}</div></div><div class="phase-wk">${wk.label}</div></div>`;
+  } else {
+    banner.innerHTML = `<div class="phase-banner phase-race"><div><div class="phase-name">Race Training</div><div class="phase-sub">${wk.desc}</div></div><div class="phase-wk">${wk.label}</div></div>`;
+  }
+
+  document.getElementById('t-day').textContent = dayNames[day];
+  document.getElementById('today-tip').textContent = TIPS[Math.floor(Date.now()/86400000)%TIPS.length];
+
+  const runsDone = wk.runs.filter(r=>S.runLog[r.key]).length;
+  const c3w = isC3Week(wkIdx);
+  const circsDone = [0,1,c3w?2:3].filter(c=>S.completedCircuits[`w${wkIdx}c${c}`]).length;
+  document.getElementById('ov-runs').innerHTML = runsDone+'<span class="stat-unit">/4</span>';
+  document.getElementById('ov-circuits').innerHTML = circsDone+'<span class="stat-unit">/3</span>';
+
+  const dayKeyMap = {1:'mon',2:'tue',4:'thu',6:'sat',0:'sun'};
+  const todayKey = dayKeyMap[day];
+  const todayRun = wk.runs.find(r=>r.key.endsWith('_'+todayKey));
+  let title, sub, content='';
+
+  if (day===1) {
+    const cIdx = c3w?2:3;
+    const cDone = S.completedCircuits[`w${wkIdx}c${cIdx}`];
+    const rDone = todayRun && S.runLog[todayRun.key];
+    title='Double Day'; sub='Circuit + Easy Run · '+wk.label;
+    content=`<div style="display:flex;gap:8px;margin-bottom:10px">
+      <div style="flex:1;background:var(--bg3);border-radius:8px;padding:10px;text-align:center">
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-bottom:4px">CIRCUIT</div>
+        <div style="font-size:13px;font-weight:600;color:${cDone?'var(--green)':'var(--text)'}">C${cIdx+1} ${cDone?'✓':'pending'}</div>
+      </div>
+      <div style="flex:1;background:var(--bg3);border-radius:8px;padding:10px;text-align:center">
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-bottom:4px">RUN</div>
+        <div style="font-size:13px;font-weight:600;color:${rDone?'var(--green)':'var(--text)'}">Easy ${rDone?'✓':'pending'}</div>
+      </div>
+    </div>`;
+  } else if (todayRun) {
+    const badgeClass={easy:'badge-easy',structured:'badge-structured',long:'badge-long'}[todayRun.type];
+    const label={easy:'Easy Run',structured:'Structured Run',long:'Long Run'}[todayRun.type];
+    title=label; sub=dayNames[day]+' · '+wk.label;
+    const done=S.runLog[todayRun.key];
+    content=`<span class="run-type-badge ${badgeClass}">${todayRun.type}</span>
+      <div style="font-size:14px;font-weight:500;margin:6px 0">${todayRun.desc}</div>
+      ${todayRun.target?`<div style="font-size:11px;color:var(--race);font-family:var(--mono);margin-bottom:8px">Target: ${todayRun.target}</div>`:''}
+      ${done?`<div class="done-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Logged: ${done.miles} mi · ${done.pace}/mi</div>`
+      :`<button class="btn-primary" onclick="showPage('runs',document.querySelector('.nav-btn:nth-child(3)'))">Log this run</button>`}`;
+  } else if (day===3||day===5) {
+    const cIdx = day===3?1:(c3w?2:3);
+    const done=S.completedCircuits[`w${wkIdx}c${cIdx}`];
+    title=`Circuit ${cIdx+1}`; sub=dayNames[day]+' · '+wk.label+' · 5 rounds';
+    content=done?`<div class="done-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Marked complete</div>`
+    :`<button class="btn-primary" onclick="S.selectedCircuit=${cIdx};showPage('circuits',document.querySelector('.nav-btn:nth-child(2)'))">Go to Circuit ${cIdx+1}</button>`;
+  } else {
+    title='Rest Day'; sub='Recovery · '+wk.label;
+    content='<div class="tip" style="margin:0">Rest days build fitness. Muscle repair happens during recovery, not during the workout. Eat your protein.</div>';
+  }
+  document.getElementById('t-title').textContent=title;
+  document.getElementById('t-sub').textContent=sub;
+  document.getElementById('t-content').innerHTML=content;
+}
+
+function renderCircuits() {
+  const wkIdx=S.selectedWeek;
+  const cIdx=S.selectedCircuit;
+  const c3w=isC3Week(wkIdx);
+
+  const wbtns=document.getElementById('circuit-week-btns');
+  wbtns.innerHTML='';
+  ALL_WEEKS.forEach((w,i)=>{
+    const btn=document.createElement('button');
+    const isActive=i===wkIdx;
+    btn.className='week-btn'+(isActive?(w.phase==='maine'?' active-maine':' active-race'):'');
+    btn.textContent=w.label;
+    btn.onclick=()=>{S.selectedWeek=i;renderCircuits();};
+    wbtns.appendChild(btn);
+  });
+
+  document.querySelectorAll('.ctab').forEach((t,i)=>{
+    const done=S.completedCircuits[`w${wkIdx}c${i}`];
+    const unavail=(i===2&&!c3w)||(i===3&&c3w);
+    t.className='ctab'+(i===cIdx?' active':'')+(done?' done':'')+(unavail?' na':'');
+  });
+
+  const exercises=getCircuitExs(cIdx,wkIdx);
+  const key=`w${wkIdx}c${cIdx}`;
+  const done=S.completedCircuits[key];
+
+  let html='';
+  exercises.forEach((ex,i)=>{
+    const wKey=key+'e'+i;
+    const saved=S.weights[wKey]||'';
+    const suggest=getSuggest(ex.name,wkIdx);
+    const nameClass=ex.chest?'ex-name chest':'ex-name';
+    const tag=ex.chest?' <span style="font-size:9px;font-family:var(--mono);color:var(--purple);opacity:0.8;text-transform:uppercase;letter-spacing:0.06em;">chest</span>':'';
+    html+=`<div class="ex-row">
+      <div class="ex-info"><div class="${nameClass}">${ex.name}${tag}</div><div class="ex-detail">${ex.reps} · rest ${ex.rest}</div></div>
+      <div class="ex-right">
+        <div class="ex-default">${ex.def}</div>
+        ${suggest&&!saved?`<div class="ex-suggest">suggest ${suggest} lbs</div>`:''}
+        <input class="weight-input" type="text" inputmode="decimal" placeholder="${suggest||'lbs'}" value="${saved}" onchange="saveWeight('${wKey}',this.value)">
+      </div>
+    </div>`;
+  });
+  document.getElementById('ex-list').innerHTML=html;
+  document.getElementById('done-area').innerHTML=done
+    ?`<div class="done-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Marked complete</div>`
+    :`<button class="btn-primary" onclick="markDone()">Mark circuit complete</button>`;
+}
+
+function selectCircuit(n){S.selectedCircuit=n;renderCircuits();}
+function saveWeight(k,v){S.weights[k]=v;save();}
+function markDone(){S.completedCircuits[`w${S.selectedWeek}c${S.selectedCircuit}`]=true;save();renderCircuits();}
+
+function renderRuns() {
+  const wkIdx=S.selectedRunWeek;
+  const wbtns=document.getElementById('run-week-btns');
+  wbtns.innerHTML='';
+  ALL_WEEKS.forEach((w,i)=>{
+    const allDone=w.runs.every(r=>S.runLog[r.key]);
+    const isActive=i===wkIdx;
+    const btn=document.createElement('button');
+    btn.className='week-btn'+(isActive?(w.phase==='maine'?' active-maine':' active-race'):(allDone?' done':''));
+    btn.textContent=w.label;
+    btn.onclick=()=>{S.selectedRunWeek=i;renderRuns();};
+    wbtns.appendChild(btn);
+  });
+
+  const wk=ALL_WEEKS[wkIdx];
+  document.getElementById('run-week-info').innerHTML=
+    `<div style="font-size:13px;font-weight:600;color:${wk.phase==='maine'?'var(--green)':'var(--race)'};">${wk.label}</div>
+     <div style="font-size:12px;color:var(--text2);margin-top:2px;">${wk.desc}</div>`;
+
+  let html='';
+  wk.runs.forEach(run=>{
+    const logged=S.runLog[run.key];
+    const bc={easy:'badge-easy',structured:'badge-structured',long:'badge-long'}[run.type];
+    html+=`<div class="run-session">
+      <div class="run-day-label">${run.day}</div>
+      <span class="run-type-badge ${bc}">${run.type}</span>
+      <div class="run-workout">${run.desc}</div>
+      ${run.target?`<div class="run-target">⚡ ${run.target}</div>`:''}
+      <div class="run-inputs">
+        <input class="run-field" type="number" step="0.01" placeholder="miles" value="${logged?logged.miles:''}" id="${run.key}_mi">
+        <input class="run-field" type="text" placeholder="pace" value="${logged?logged.pace:''}" id="${run.key}_pace">
+        <button class="run-save-btn" onclick="saveRun('${run.key}')">Save</button>
+      </div>
+      ${logged?`<div class="run-logged">✓ ${logged.miles} mi · ${logged.pace}/mi</div>`:''}
+    </div>`;
+  });
+  document.getElementById('run-list').innerHTML=`<div class="card" style="padding:4px 16px;">${html}</div>`;
+}
+
+function saveRun(key){
+  const mi=document.getElementById(key+'_mi').value;
+  const pace=document.getElementById(key+'_pace').value;
+  if(mi||pace){S.runLog[key]={miles:mi||'?',pace:pace||'?'};save();renderRuns();}
+}
+
+function renderProgress() {
+  let histHtml='';
+  if (!S.weightLog.length) {
+    histHtml='<div class="empty">No weight entries yet.<br>Goal: 189 lbs by race day.</div>';
+  } else {
+    const log=S.weightLog.slice().reverse();
+    histHtml=log.map((e,i)=>{
+      const prev=log[i+1];
+      let delta='';
+      if(prev){const d=+(e.weight-prev.weight).toFixed(1);const sign=d>0?'+':'';delta=`<span class="wh-delta ${d<0?'delta-down':'delta-up'}">${sign}${d}</span>`;}
+      const toGoal=(e.weight-189).toFixed(1);
+      return `<div class="wh-item"><span class="wh-date">${e.date}</span><div class="wh-right">${delta}<span class="wh-val">${e.weight}</span>${toGoal>0?`<span style="font-size:10px;color:var(--text3);font-family:var(--mono)">-${toGoal} to go</span>`:''}</div></div>`;
+    }).join('');
+  }
+  document.getElementById('weight-history').innerHTML=histHtml;
+
+  let wpHtml='';
+  ALL_WEEKS.forEach((w,wi)=>{
+    const c3w=isC3Week(wi);
+    const done=[0,1,c3w?2:3].filter(c=>S.completedCircuits[`w${wi}c${c}`]).length;
+    const runsDone=w.runs.filter(r=>S.runLog[r.key]).length;
+    const color=w.phase==='maine'?'var(--green)':'var(--race)';
+    wpHtml+=`<div class="wprog-row">
+      <div class="wprog-label" style="color:${color};font-size:10px;">${w.label}</div>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text3);font-family:var(--mono);margin-bottom:3px"><span>${runsDone}/4 runs</span><span>${done}/3 circuits</span></div>
+        <div class="wprog-bar"><div class="wprog-fill" style="width:${Math.round(runsDone/4*100)}%;background:${color}"></div></div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('week-progress').innerHTML=wpHtml;
+}
+
+function logWeight(){
+  const val=parseFloat(document.getElementById('weight-input').value);
+  if(isNaN(val)||val<50||val>500)return;
+  S.weightLog.push({date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}),weight:val});
+  save();document.getElementById('weight-input').value='';renderProgress();
+}
+
+function exportData(){
+  const json=JSON.stringify(S,null,2);
+  document.getElementById('backup-text').value=json;
+  navigator.clipboard.writeText(json).catch(()=>{});
+  document.getElementById('backup-msg').textContent='✓ Copied to clipboard';
+  setTimeout(()=>document.getElementById('backup-msg').textContent='',3000);
+}
+
+function importData(){
+  try{
+    const text=document.getElementById('backup-text').value.trim();
+    if(!text){document.getElementById('backup-msg').textContent='⚠ Paste data first';return;}
+    const parsed=JSON.parse(text);
+    S=Object.assign(S,parsed);save();
+    document.getElementById('backup-msg').textContent='✓ Data restored!';
+    setTimeout(()=>{document.getElementById('backup-msg').textContent='';renderProgress();},1500);
+  }catch(e){document.getElementById('backup-msg').textContent='⚠ Invalid data';}
+}
+
+function clearData(){
+  if(!confirm('Clear all data? Cannot be undone.'))return;
+  S.weights={};S.completedCircuits={};S.weightLog=[];S.runLog={};save();
+  document.getElementById('backup-msg').textContent='✓ Cleared';
+  setTimeout(()=>{document.getElementById('backup-msg').textContent='';renderProgress();},1500);
+}
+
+const initWk=getCurrentWkIdx();
+S.selectedWeek=initWk;S.selectedRunWeek=initWk;
+renderToday();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
